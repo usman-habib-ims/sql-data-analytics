@@ -210,3 +210,15 @@ GO
 -- DatePart(day, CreationTime) Day_Part, DatePart(hour, CreationTime) Hours_Part, DatePart(quarter, CreationTime)
 -- Quarter_Part, DatePart(weekday , CreationTime) Weekday_Part, DatePart(week, CreationTime) Week_Part from Sales.Orders
 
+-- * DateName() = Returns the name of a specific part of a date.
+-- SELECT OrderID, CreationTime, DateName(month, CreationTime) Month_Name, DateName(weekday, CreationTime) Day_Name from Sales.Orders
+
+-- * DateTrunc() = Truncates a date to the specified part.
+-- SELECT OrderID, CreationTime, DateTrunc(minute , CreationTime) as Trunc_Minutes,
+-- DateTrunc(day, CreationTime) as Trunc_Day from Sales.Orders
+
+-- SELECT DateTrunc(month, CreationTime) CreationTime, COUNT(*) FROM Sales.Orders group by DateTrunc(month, CreationTime)
+
+-- * EOMONTH() = Returns the last day of the month
+-- SELECT OrderID, CreationTime, EOMonth(CreationTime) EndofMonth,
+-- CAST(DATETRUNC (month, CreationTime)as date) as start_of_month from Sales.Orders
