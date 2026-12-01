@@ -182,3 +182,31 @@ GO
 -- ABS = ABSOLUTE VALUE which means it will convert negative numbers to positive numbers
 -- and if no. is in positive then nothing changes
 -- select -10, ABS(-10), ABS(10)
+
+-- select -11, ABS(-11)
+
+-- ====================================================================================
+
+
+-- =================DATE & TIME FUNCTIONS========================
+
+-- SELECT OrderID, OrderDate, ShipDate , CreationTime from Sales.Orders
+
+-- SELECT OrderID, CreationTime, '2003-03-15' HardCoded from Sales.Orders
+
+-- SELECT OrderID , CreationTime, GetDate() Today from Sales.Orders
+
+-- =======================================
+-- 1) PART EXTRACTION FUNCTIONS => {Day, Month, Year, DateName, DatePart, DateTrunc, EOMONTH}
+-- =======================================
+
+-- * Day() = Extracts the day from a date
+-- * Month() = Extracts the month from a date
+-- * Year() = Extracts the year from a date
+-- SELECT OrderID, CreationTime, YEAR(CreationTime) Year, Month(CreationTime) Month, DAY(CreationTime) Day from Sales.Orders
+
+-- * DatePart() = Extracts a specific part of a date as a number
+-- SELECT OrderID, CreationTime, DatePart(year, CreationTime) Year_Part, DatePart(month, CreationTime) Month_Part,
+-- DatePart(day, CreationTime) Day_Part, DatePart(hour, CreationTime) Hours_Part, DatePart(quarter, CreationTime)
+-- Quarter_Part, DatePart(weekday , CreationTime) Weekday_Part, DatePart(week, CreationTime) Week_Part from Sales.Orders
+
