@@ -222,3 +222,27 @@ GO
 -- * EOMONTH() = Returns the last day of the month
 -- SELECT OrderID, CreationTime, EOMonth(CreationTime) EndofMonth,
 -- CAST(DATETRUNC (month, CreationTime)as date) as start_of_month from Sales.Orders
+
+-- SELECT OrderID, CreationTime, EOMonth(CreationTime) EndofMonth,
+-- Cast(DateTrunc(month, CreationTime) as date) as start_of_month from Sales.Orders
+
+-- How many Orders were placed each year?
+-- SELECT YEAR(OrderDate), COUNT(*) Number_of_Orders from Sales.Orders group by YEAR(OrderDate)
+
+-- How many Orders were placed each month?
+-- SELECT DateName(month, OrderDate) Month_Name, COUNT(*) Number_of_Orders from Sales.Orders group by DateName(month, OrderDate)
+
+-- Show all orders placed in February ?
+-- SELECT * from Sales.Orders where MONTH(OrderDate) = 2
+
+-- =======================================
+-- 2) Format & Casting Functions => {CAST, CONVERT, FORMAT}
+-- =======================================
+
+-- SELECT OrderID, CreationTime ,FORMAT(CreationTime, 'MM-dd-yyyy') USA_FORMAT, FORMAT(CreationTime, 'dd-MM-yyyy') EUROPEAN_FORMAT,
+-- FORMAT(CreationTime, 'dd') dd, FORMAT(CreationTime, 'ddd') ddd, FORMAT(CreationTime, 'dddd') dddd,
+-- FORMAT(CreationTime, 'MM') MM, FORMAT(CreationTime, 'MMM') MMM, FORMAT(CreationTime, 'MMMM') MMMM
+-- from Sales.Orders
+
+-- Show CreationTime using the following format : Day Wed Jan Q1 2025 12:34:56 PM
+-- SELECT OrderID, CreationTime,'Day' + FORMAT(CreationTime, 'ddd MMM') + ' Q' + DateName(quarter, CreationTime) + ' ' + FORMAT(CreationTime, 'yyyy hh:mm:ss tt') as Required_format from Sales.Orders
