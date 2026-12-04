@@ -245,4 +245,42 @@ GO
 -- from Sales.Orders
 
 -- Show CreationTime using the following format : Day Wed Jan Q1 2025 12:34:56 PM
--- SELECT OrderID, CreationTime,'Day' + FORMAT(CreationTime, 'ddd MMM') + ' Q' + DateName(quarter, CreationTime) + ' ' + FORMAT(CreationTime, 'yyyy hh:mm:ss tt') as Required_format from Sales.Orders
+-- SELECT OrderID, CreationTime,'Day' + FORMAT(CreationTime, 'ddd MMM') + ' Q' + DateName(quarter, CreationTime) + ' ' +
+-- FORMAT(CreationTime, 'yyyy hh:mm:ss tt') as Required_format from Sales.Orders
+
+-- SELECT ORDERID, CreationTime, 'Day' + Format(CreationTime, 'ddd MMM') + 'Q' + DateName(quarter, CreationTime) + ' ' +
+-- Format(CreationTime, 'yyyy hh:mm:ss tt') as Format from Sales.Orders
+
+-- SELECT FORMAT(OrderDate, 'MMM yy') OrderDate, count(*) from Sales.Orders GROUP BY FORMAT(OrderDate , 'MMM yy')
+
+-- * CONVERT() = Convert a date or time value to a different data type & formats the value
+-- SELECT CONVERT(INT, '123') AS [String to Int CONVERT],
+-- CONVERT(Date, '2025-02-22') AS [String to Date CONVERT],
+-- CONVERT(Date, CreationTime) AS [DateTime to Date CONVERT] from Sales.Orders
+
+-- SELECT
+-- CreationTime,
+-- CONVERT(Date, CreationTime) AS [DateTime to Date CONVERT],
+-- CONVERT(VARCHAR, CreationTime, 32) AS [USD Std. Style:32],
+-- CONVERT(VARCHAR, CreationTime, 103) AS [UK Format:103] from Sales.Orders
+
+-- * CAST() = Convert a value to a specified data type.
+
+-- SELECT CAST('123' AS INT) AS [STRING TO INT],
+-- CAST(123 AS VARCHAR) AS [INT TO STRING],
+-- CAST('2025-02-12' AS Date) AS [String to Date],
+-- CAST('2025-03-22' AS DateTime) AS [String to DateTime],
+-- CreationTime,
+-- CAST(CreationTime AS Date) AS [DateTime to Date]
+-- from Sales.Orders
+
+-- =======================================
+-- 3) CALCULATIONS FUNCTIONS => {DATEADD, DATEDIFF}
+-- =======================================
+
+-- * DATEADD() = Adds or Subtract a specific time interval to\from a date.
+
+-- SELECT ORDERID , ORDERDATE, DATEADD (Day , 2 , ORDERDATE)AS ADD_2_DAYS,
+-- DateAdd(month, 2 , OrderDate) As ADD_2_MONTHS,
+-- DateAdd(year , -2 , OrderDate) AS SUBTRACT_2_YEARS
+-- from Sales.Orders
